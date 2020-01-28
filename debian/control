@@ -1,7 +1,7 @@
 Source: gpsd
 Section: misc
 Priority: optional
-Maintainer: Bernd Zeimetz <bzed@debian.org>
+Maintainer: Anibal Limón <anibal.limon@linaro.org>
 Build-Depends: debhelper (>= 11),
  po-debconf,
  python3-all-dev (>= 2.6.6-3),
