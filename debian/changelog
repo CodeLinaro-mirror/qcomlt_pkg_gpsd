@@ -1,3 +1,9 @@
+gpsd (3.20-3+linaro1) unstable; urgency=medium
+
+  * Add patch for service support with Qualcomm PDS
+
+ -- Anibal Limón <anibal.limon@linaro.org>  Tue, 28 Jan 2020 15:48:10 -0600
+
 gpsd (3.20-3) unstable; urgency=medium
 
   * Uploading to unstable.
