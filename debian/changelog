@@ -1,3 +1,103 @@
+gpsd (3.20-11) unstable; urgency=medium
+
+  [ Christian Ehrhardt ]
+  * [232c8d73] d/rules: fix ubxtool to use python3 in the gpsd package (LP: #1878158)
+    Signed-off-by: Christian Ehrhardt <christian.ehrhardt@canonical.com>
+
+ -- Bernd Zeimetz <bzed@debian.org>  Tue, 12 May 2020 13:49:15 +0200
+
+gpsd (3.20-10) unstable; urgency=medium
+
+  [ Christian Ehrhardt ]
+  * [7670b61e] exchange gpsd-client/tools content
+  * [fb81a96a] examples also need to be in -clients instead of -tools then
+  * [7f8d06a8] d/control[.in]: moving gpsctl still breaks gpsd-clients
+    (<< 3.20-9) for upgraders never seeing the version in experimental
+
+  [ Bernd Zeimetz ]
+  * [b448fb08] Merge branch 'exchange-clients-and-tools' into 'master'
+    exchange gpsd-client/tools content
+    See merge request debian-gps-team/pkg-gpsd!6
+
+ -- Bernd Zeimetz <bzed@debian.org>  Mon, 11 May 2020 14:40:08 +0200
+
+gpsd (3.20-9) experimental; urgency=medium
+
+  [ Christian Ehrhardt ]
+  * [6a21e6bd] d/usr.sbin.gpsd: improve apparmor rules for PPS
+               usage (LP: #1872175 LP: #1872178)
+  * [c8b703b4] d/gpsd.default: add USBAUTO option (LP: #1873415)
+  * [2fcf9754] split more uncommon tools to gpsd-tools (LP: #1872189)
+  * [4a1454fb] d/control[.in]: have gpsd-tools depend on gpsd-clients
+               as it extends on cgps
+  * Move tools for local HW config into gpsd itself
+    - [016cff82] move gpsctl to package gpsd
+    - [b78132aa] d/control[.in]: move ubxtool and ntpshmmon to gpsd
+  * python fixups for Lintian warnings
+    - d/control[.in]: add python3 dependency to gpsd-dbg
+    - d/rules: fix the py2/3 fixup applied post build
+    - d/rules: let package gpsd be processed by dh_python3
+    - d/control[.in]: gpsd needs python as depends
+
+ -- Bernd Zeimetz <bzed@debian.org>  Sat, 02 May 2020 01:19:11 +0200
+
+gpsd (3.20-8) unstable; urgency=medium
+
+  * [62aa4951] Remove last traces of python2. (Closes: #936645)
+
+ -- Bernd Zeimetz <bzed@debian.org>  Thu, 09 Apr 2020 11:09:55 +0200
+
+gpsd (3.20-7) unstable; urgency=medium
+
+  * [4a08d30e] Remove libdbus-glib-1-dev build-dep.
+    Thanks to Simon McVittie (Closes: #955846)
+
+ -- Bernd Zeimetz <bzed@debian.org>  Sun, 05 Apr 2020 23:16:32 +0200
+
+gpsd (3.20-6) unstable; urgency=medium
+
+  [ Bernd Zeimetz ]
+  * [b0d9ef06] Fix autopkgtest for new systemd releases.
+    Thanks to Michael Biebl (Closes: #953760)
+
+  [ Christian Ehrhardt ]
+  * [4c4e5ea1] device-hook apparmor fixes (LP: #1868363)
+    The manpage defines a hook that is called by gpsd which due to current
+    confinement it is unable to run.
+    - d/usr.sbin.gpsd: allow to call the /etc/gpsd/device-hook in the
+      apparmor profile
+    - d/usr.sbin.gpsd: allow to map and execute the own binary as needed
+      in some containers
+    - d/usr.sbin.gpsd: allow to run common shell interpreters bash/dash
+    That hook will run within the confinement of gpsd, so if it is expected
+    to do anything more special a user will have to allow that in
+    /etc/apparmor.d/local/usr.sbin.gpsd
+    Signed-off-by: Christian Ehrhardt <christian.ehrhardt@canonical.com>
+
+ -- Bernd Zeimetz <bzed@debian.org>  Sat, 28 Mar 2020 22:16:13 +0100
+
+gpsd (3.20-5) unstable; urgency=medium
+
+  * [b2aadaf9] Fix device activation via gpsd socket.
+
+ -- Bernd Zeimetz <bzed@debian.org>  Thu, 12 Mar 2020 10:46:35 +0100
+
+gpsd (3.20-4) unstable; urgency=medium
+
+  [ Christian Ehrhardt ]
+  * [58b18a53] apparmor: fix control socket usage for gpsdctrl (LP: #1790496)
+    The subsequent access of the daemon to the device is covered already.
+      # common serial paths to GPS devices
+      /dev/tty{,S,USB,AMA,ACM}[0-9]*    rw,
+    But gpsdctl itself isn't yet - therefore we see
+      $ sudo gpsdctl add /dev/ttyUSB0
+    triggering:
+      apparmor="DENIED profile="/usr/sbin/gpsd" name="/run/gpsd.sock" requested_mask="r" denied_mask="r"
+    This change adds a rule for that.
+    Signed-off-by: Christian Ehrhardt <christian.ehrhardt@canonical.com>
+
+ -- Bernd Zeimetz <bzed@debian.org>  Sat, 01 Feb 2020 01:11:24 +0100
+
 gpsd (3.20-3+linaro1) unstable; urgency=medium
 
   * Add patch for service support with Qualcomm PDS
