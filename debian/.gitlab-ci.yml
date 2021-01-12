@@ -1,6 +1,7 @@
 include:
  - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/salsa-ci.yml
  - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/pipeline-jobs.yml
+ - https://bzed.pages.debian.net/reverse-dependency-ci/gpsd.yml
 
 variables:
  RELEASE: 'unstable'
@@ -12,3 +13,5 @@ variables:
  SALSA_CI_DISABLE_REPROTEST: 1
  SALSA_CI_DISABLE_BUILD_PACKAGE_ALL: 0
  SALSA_CI_DISABLE_BUILD_PACKAGE_ANY: 0
+ SALSA_CI_ENABLE_REVERSE_DEPENDENCY_BUILD: 1
+

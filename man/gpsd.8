@@ -2,12 +2,12 @@
 .\"     Title: gpsd
 .\"    Author: [see the "AUTHORS" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 9 Aug 2004
+.\"      Date: 6 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "GPSD" "8" "9 Aug 2004" "The GPSD Project" "GPSD Documentation"
+.TH "GPSD" "8" "6 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,7 +31,7 @@
 gpsd \- interface daemon for GPS receivers
 .SH "SYNOPSIS"
 .HP \w'\fBgpsd\fR\ 'u
-\fBgpsd\fR [\-b] [\-D\ \fIdebuglevel\fR] [\-F\ \fIcontrol\-socket\fR] [\-f\ \fIframing\fR] [\-G] [\-h] [\-l] [\-n] [\-N] [\-P\ \fIpidfile\fR] [\-r] [\-S\ \fIlistener\-port\fR] [\-s\ \fIspeed\fR] [\-V] [[\fIsource\-name\fR]...]
+\fBgpsd\fR [\-?] [\-\-badtime] [\-\-debug\ \fILVL\fR] [\-\-drivers] [\-\-foreground] [\-\-framing\ \fIFRAMING\fR] [\-\-help] [\-\-listenany] [\-\-nowait] [\-\-pidfile\ \fIFILE\fR] [\-\-port\ \fIPORT\fR] [\-\-sockfile\ \fISOCK\fR] [\-\-speed\ \fISPEED\fR] [\-\-verbose] [\-b] [\-D\ \fIdebuglevel\fR] [\-F\ \fIcontrol\-socket\fR] [\-f\ \fIframing\fR] [\-G] [\-h] [\-l] [\-n] [\-N] [\-P\ \fIpidfile\fR] [\-r] [\-S\ \fIlistener\-port\fR] [\-s\ \fIspeed\fR] [\-V] [[\fIsource\-name\fR]...]
 .SH "QUICK START"
 .PP
 If you have a GPS attached on the lowest\-numbered USB port of a Linux system, and want to read reports from it on TCP/IP port 2947, it will normally suffice to do this:
@@ -113,11 +113,16 @@ for discussion\&.
 .PP
 Client applications will communicate with
 gpsd
-via a TCP/IP port, 2947 by default)\&. Both IPv4 and IPv6 connections are supported and a client may connect via either\&.
+via a TCP/IP port, port 2947 by default\&. Both IPv4 and IPv6 connections are supported and a client may connect via either\&.
 .PP
 The program accepts the following options:
 .PP
-\-b
+\fB\-?\fR, \fB\-h\fR, \fB\-\-\-help\fR
+.RS 4
+Display help message and terminate\&.
+.RE
+.PP
+\fB\-b\fR, \fB\-\-readonly\fR
 .RS 4
 Broken\-device\-safety mode, otherwise known as read\-only mode\&. A few bluetooth and USB receivers lock up or become totally inaccessible when probed or reconfigured; see the hardware compatibility list on the GPSD project website for details\&. This switch prevents gpsd from writing to a receiver\&. This means that
 gpsd
@@ -126,77 +131,77 @@ gpsd
 cannot break the receiver\&. A better solution would be for Bluetooth to not be so fragile\&. A platform independent method to identify serial\-over\-Bluetooth devices would also be nice\&.
 .RE
 .PP
-\-D
+\fB\-D LVL\fR, \fB\-\-debug LVL\fR
 .RS 4
-Set debug level\&. At debug levels 2 and above,
+Set debug level\&. Default is 0\&. At debug levels 2 and above,
 gpsd
 reports incoming sentence and actions to standard error if
 gpsd
 is in the foreground (\-N) or to syslog if in the background\&.
 .RE
 .PP
-\-F
+\fB\-F FILE\fR, \fB\-\-sockfile FILE\fR
 .RS 4
-Create a control socket for device addition and removal commands\&. You must specify a valid pathname on your local filesystem; this will be created as a Unix\-domain socket to which you can write commands that edit the daemon\*(Aqs internal device list\&.
+Create a control socket for device addition and removal commands\&. Default is None\&. You must specify a valid pathname on your local filesystem; this will be created as a Unix\-domain socket to which you can write commands that edit the daemon\*(Aqs internal device list\&.
 .RE
 .PP
-\-f
+\fB\-f FRAME\fR, \fB\-\-framing FRAME\fR
 .RS 4
 Fix the framing to the GNSS device\&. The framing parameter is of the form: [78][ENO][012]\&. Most GNSS are 8N1\&. Some Trimble default to 8O1\&. The default is to search for the correct framing\&.
 .RE
 .PP
-\-G
+\fB\-G\fR, \fB\-\-listenany\fR
 .RS 4
 This flag causes
 gpsd
 to listen on all addresses (INADDR_ANY) rather than just the loop back (INADDR_LOOPBACK) address\&. For the sake of privacy and security, TPV information is now private to the local machine until the user makes an effort to expose this to the world\&.
 .RE
 .PP
-\-h
-.RS 4
-Display help message and terminate\&.
-.RE
-.PP
-\-l
+\fB\-l\fR, \fB\-\-drivers\fR
 .RS 4
 List all drivers compiled into this
 gpsd
 instance\&. The letters to the left of each driver name are the
 gpsd
-control commands supported by that driver\&.
+control commands supported by that driver\&. Then exit
 .RE
 .PP
-\-n
+\fBn\fR, \fB\-\-nowait\fR
 .RS 4
 Don\*(Aqt wait for a client to connect before polling whatever GPS is associated with it\&. Some RS232 GPSes wait in a standby mode (drawing less power) when the host machine is not asserting DTR, and some cellphone and handheld embedded GPSes have similar behaviors\&. Accordingly, waiting for a watch request to open the device may save battery power\&. (This capability is rare in consumer\-grade devices)\&. You should use this option if you plan to use gpsd to provide reference clock information to ntpd through a memory\-shared segment\&.
 .RE
 .PP
-\-N
+\fB\-N\fR, \fB\-\-foreground\fR
 .RS 4
 Don\*(Aqt daemonize; run in foreground\&. This switch is mainly useful for debugging\&.
 .RE
 .PP
-\-r
+\fB\-p\fR, \fB\-\-passive\fR
 .RS 4
-Use GPS time even with no current fix\&. Some GPS\*(Aqs have battery powered Real Time Clocks (RTC\*(Aqs) built in, making them a valid time source even before a fix is acquired\&. This can be useful on a Raspberry Pi, or other device that has no battery powered RTC, and thus has no valid time at startup\&.
+Passive mode\&. Do not autoconfigure the receiver, but allow manual configuration changes\&.
 .RE
 .PP
-\-P
+\fB\-P FILE\fR, \fB\-\-pidfile FILE\fR
 .RS 4
 Specify the name and path to record the daemon\*(Aqs process ID\&.
 .RE
 .PP
-\-S
+\fB\-r\fR, \fB\-\-badtime\fR
+.RS 4
+Use GPS time even with no current fix\&. Some GPSs have battery powered Real Time Clocks (RTC\*(Aqs) built in, making them a valid time source even before a fix is acquired\&. This can be useful on a Raspberry Pi, or other device that has no battery powered RTC, and thus has no valid time at startup\&.
+.RE
+.PP
+\fB\-\-port PORT\fR, \fB\-S PORT\fR
 .RS 4
 Set TCP/IP port on which to listen for GPSD clients (default is 2947)\&.
 .RE
 .PP
-\-s
+\fB\-s SPEED\fR, \fB\-\-speed SPEED\fR
 .RS 4
-Fix the speed to the GNSS device\&. The default is to autobaud\&.
+Fix the serial port speed to the GNSS device\&. Allowed speeds are: 4800, 9600, 19200, 38400, 57600, 115200, 230400, and 460800\&. The default is to autobaud\&. Note that some devices with integrated USB ignore port speed\&.
 .RE
 .PP
-\-V
+\fB\-V\fR, \fB\-\-version\fR
 .RS 4
 Dump version and exit\&.
 .RE
@@ -223,13 +228,13 @@ tcp://data\&.aishub\&.net:4006\&.
 .PP
 UDP feed
 .RS 4
-A URI with the prefix "udp://", followed by a hostname, a colon, and a port number\&. The daemon will open a socket listening for UDP datagrams arriving on the indicated address and port, which will be interpreted as though they had been issued by a serial device\&. Example:
+A URI with the prefix "udp://", followed by a hostname, a colon, and a port number\&. The daemon will open a socket listening for UDP datagrams arriving in the indicated address and port, which will be interpreted as though they had been issued by a serial device\&. Example:
 udp://127\&.0\&.0\&.1:5000\&.
 .RE
 .PP
 Ntrip caster
 .RS 4
-A URI with the prefix "ntrip://" followed by the name of an Ntrip caster (Ntrip is a protocol for broadcasting differential\-GPS fixes over the net)\&. For Ntrip services that require authentication, a prefix of the form "username:password@" can be added before the name of the Ntrip broadcaster\&. For Ntrip service, you must specify which stream to use; the stream is given in the form "/streamname"\&. An example DGPSIP URI could be "dgpsip://dgpsip\&.example\&.com" and a Ntrip URI could be "ntrip://foo:bar@ntrip\&.example\&.com:80/example\-stream"\&. Corrections from the caster will be send to each attached GPS with the capability to accept them\&.
+A URI with the prefix "ntrip://" followed by the name of an Ntrip caster (Ntrip is a protocol for broadcasting differential\-GPS fixes over the net)\&. For Ntrip services that require authentication, a prefix of the form "username:password@" can be added before the name of the Ntrip broadcaster\&. For Ntrip service, you must specify which stream to use; the stream is given in the form "/streamname"\&. An example DGPSIP URI could be "dgpsip://dgpsip\&.example\&.com" and a Ntrip URI could be "ntrip://foo:bar@ntrip\&.example\&.com:80/example\-stream"\&. Corrections from the caster will be sent to each attached GPS with the capability to accept them\&.
 .RE
 .PP
 DGPSIP server
@@ -242,18 +247,19 @@ Remote gpsd feed
 .RS 4
 A URI with the prefix "gpsd://", followed by a hostname and optionally a colon and a port number (if the port is absent the default
 gpsd
-port will be used)\&. The daemon will open a socket to the indicated address and port and emulate a
+port will be used)\&. Then followed optionally by a second colon and the remote device name The daemon will open a socket to the indicated address and port and emulate a
 gpsd
 client, collecting JSON reports from the remote
 gpsd
-instance that will be passed to local clients\&.
+instance that will be passed to local clients\&. Example:
+gpsd://gpsd\&.io:2947:/dev/ttyAMA0\&.
 .RE
 .PP
 NMEA2000 CAN data
 .RS 4
 A URI with the prefix "nmea2000://", followed by a CAN devicename\&. Only Linux socket CAN interfaces are supported\&. The interface must be configured to receive CAN messages before
 gpsd
-can be started\&. If there is more then one unit on the CAN bus that provides GPS data,
+can be started\&. If there is more than one unit on the CAN bus that provides GPS data,
 gpsd
 chooses the unit from which a GPS message is first seen\&. Example:
 nmea2000://can0\&.
@@ -282,7 +288,7 @@ for details on this)\&. Daemon startup will abort with an error if neither any d
 When a device is activated (i\&.e\&. a client requests data from it), gpsd attempts to execute a hook from
 /etc/gpsd/device\-hook
 with first command line argument set to the pathname of the device and the second to
-\fBACTIVATE\fR\&. On deactivation it does the same passing
+\fBACTIVATE\fR\&. On deactivation, it does the same passing
 \fBDEACTIVATE\fR
 for the second argument\&.
 .PP
@@ -379,7 +385,7 @@ T{
 DBUS_TYPE_DOUBLE
 T}:T{
 .PP
-Altitude in meters\&.
+Altitude MSL in meters\&.
 T}
 T{
 DBUS_TYPE_DOUBLE
@@ -465,8 +471,8 @@ To send a control string to a specified device, write to the control socket a \*
 .PP
 To send a binary control string to a specified device, write to the control socket a \*(Aq&\*(Aq, followed by the device name, followed by \*(Aq=\*(Aq, followed by the control string in paired hex digits\&.
 .PP
-Your client may await a response, which will be a line beginning with either "OK" or "ERROR"\&. An ERROR response to an add command means the device did not emit data recognizable as GPS packets; an ERROR response to a remove command means the specified device was not in
-gpsd\*(Aqs device pool\&. An ERROR response to a ! command means the daemon did not recognize the devicename specified\&.
+Your client may await a response, which will be a line beginning with either "OK" or "ERROR"\&. An ERROR response to an \*(Aqadd\*(Aq command means the device did not emit data recognizable as GPS packets; an ERROR response to a remove command means the specified device was not in
+gpsd\*(Aqs device pool\&. An ERROR response to a \*(Aq!\*(Aq command means the daemon did not recognize the devicename specified\&.
 .PP
 The control socket is intended for use by hotplug scripts and other device\-discovery services\&. This control channel is separate from the public
 gpsd
@@ -481,13 +487,13 @@ These errors are intrinsic to the design and physics of the GPS system\&.
 gpsd
 does its internal computations at sufficient accuracy that it will add no measurable position error of its own\&.
 .PP
-DGPS correction will reduce UERE by a factor of 4, provided you are within about 100mi (160km) of a DGPS ground station from which you are receiving corrections\&.
+DGPS correction will reduce UERE by a factor of 4, provided you are within about 100 miles (160 km) of a DGPS ground station from which you are receiving corrections\&.
 .PP
 On a 4800bps connection, the time latency of fixes provided by
 gpsd
 will be one second or less 95% of the time\&. Most of this lag is due to the fact that GPSes normally emit fixes once per second, thus expected latency is 0\&.5sec\&. On the personal\-computer hardware available in 2005 and later, computation lag induced by
 gpsd
-will be negligible, on the order of a millisecond\&. Nevertheless, latency can introduce significant errors for vehicles in motion; at 50km/h (31mi/h) of speed over ground, 1 second of lag corresponds to 13\&.8 meters change in position between updates\&.
+will be negligible, on the order of a millisecond\&. Nevertheless, latency can introduce significant errors for vehicles in motion; at 50 km/h (31 mi/h) of speed over ground, 1 second of lag corresponds to 13\&.8 meters change in position between updates\&.
 .PP
 The time reporting of the GPS system itself has an intrinsic accuracy limit of 14 nanoseconds, but this can only be approximated by specialized receivers using that send the high\-accuracy PPS (Pulse\-Per\-Second) over RS232 to cue a clock crystal\&. Most GPS receivers only report time to a precision of 0\&.01s or 0\&.001s, and with no accuracy guarantees below 1sec\&.
 .PP
@@ -563,7 +569,7 @@ cannot see\&.
 .PP
 Autobauding on the Trimble GPSes can take as long as 5 seconds if the device speed is not matched to the GPS speed\&.
 .PP
-Generation of position error estimates (eph, epv, epd, eps, epc) from the incomplete data handed back by GPS reporting protocols involves both a lot of mathematical black art and fragile device\-dependent assumptions\&. This code has been bug\-prone in tbe past and problems may still lurk there\&.
+Generation of position error estimates (eph, epv, epd, eps, epc) from the incomplete data handed back by GPS reporting protocols involves both a lot of mathematical black art and fragile device\-dependent assumptions\&. This code has been bug\-prone in the past and problems may still lurk there\&.
 .PP
 AIDVM decoding of types 16\-17, 22\-23, and 25\-26 is unverified\&.
 .PP

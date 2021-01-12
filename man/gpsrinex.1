@@ -2,12 +2,12 @@
 .\"     Title: gpsrinex
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 09 Nov 2018
+.\"      Date: 6 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "GPSRINEX" "1" "09 Nov 2018" "The GPSD Project" "GPSD Documentation"
+.TH "GPSRINEX" "1" "6 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,7 +31,7 @@
 gpsrinex \- Read data from gpsd convert to RINEX3 and save to a file\&.
 .SH "SYNOPSIS"
 .HP \w'\fBgpsrinex\fR\ 'u
-\fBgpsrinex\fR [\-D\ \fIdebuglevel\fR] [\-f\ \fIfilename\fR] [\-h] [\-i\ \fIinterval\fR] [\-n\ \fIcount\fR] [\-V] [\fIserver\fR [\fI:port\fR [\fI:device\fR]]]
+\fBgpsrinex\fR [\-\-agency\ \fIAGENCY\fR] [\-\-ant_e\ \fIEASTING\fR] [\-\-ant_h\ \fIHEIGHT\fR] [\-\-ant_n\ \fINORTHING\fR] [\-\-ant_num\ \fINUM\fR] [\-\-ant_type\ \fITYPE\fR] [\-\-count\ \fICOUNT\fR] [\-\-debug\ \fILVL\fR] [\-\-fileout\ \fIFILE\fR] [\-\-help] [\-\-interval\ \fIINTERVAL\fR] [\-\-marker_name\ \fINAME\fR] [\-\-marker_type\ \fITYPE\fR] [\-\-observer\ \fIOBSERVER\fR] [\-\-rec_num\ \fINUM\fR] [\-\-rec_type\ \fITYPE\fR] [\-\-rec_vers\ \fIVERS\fR] [\-\-version] [\-D\ \fILVL\fR] [\-f\ \fIFILE\fR] [\-h] [\-i\ \fIINTERVAL\fR] [\-n\ \fICOUNT\fR] [\-V] [\fIserver\fR [\fI:port\fR [\fI:device\fR]]]
 .SH "DESCRIPTION"
 .PP
 gpsrinex
@@ -49,15 +49,31 @@ without causing problems\&.
 gpsrinex needs the GPS receiver to be sending raw measurements to
 gpsd\&. Only a few GPS have this capability\&. In addition, the
 gpsd
-driver for that GPS must support raw mode\&. Currently only the u\-blox driver has this support\&. Only a few u\-blox 8 GPS implment the required UBX\-RXM\-RAWX message\&. The NEO\-M8T is known to work, but requires configuration with
+driver for that GPS must support raw mode\&. Currently only the u\-blox driver has this support\&. Only a few u\-blox 8 GPS implement the required UBX\-RXM\-RAWX message\&. The NEO\-M8T is known to work, but requires configuration with
 ubxtool\&.
+.PP
+Before using
+ubxtool
+be sure to set the UBXOPTS environment variable with the correct protocol version for your u\-blox receiver\&. If your protocol version is 32\&.00, you would do this:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+export UBXOPTS="\-P 32\&.00"
+.fi
+.if n \{\
+.RE
+.\}
 .PP
 RINEX has its own definitions and abbreviations\&. Be sure to consult their documentation\&. An observation file (\&.obs) contains data sets, called epochs, that contain the pseudorange and carrierphase for each satellite seen\&.
 .PP
 gpsrinex
 by default will acquire 20 epochs spaced apart by 30 seconds\&. That will take 10 minutes to complete\&. Most users consider the 30 second interval to be optimal\&. Many PPP programs require at least 1 or 2 hours data, but no more than 24 or 48 hours of data\&. Most users consider 4 to 6 hours of data as a minimum for good accuracy\&. Additional hours will not yield much improvement\&.
 .PP
-The output will consist of one RINEX 3 observation file that is ready to be read by your PPP program\&. The default filename will be in the form: gpsrinexYYYYJJJHHMMSS\&.obs\&. You can override this filename with the \-f option\&.
+The output will consist of one RINEX 3 observation file that is ready to be read by your PPP program\&. The default filename will be in the form: gpsrinexYYYYJJJHHMMSS\&.obs\&. You can override this filename with the
+\fB\-f\fR
+option\&.
 .PP
 Optionally a server, TCP/IP port number and remote device can be given\&. If omitted,
 gpsrinex
@@ -65,21 +81,101 @@ connects to localhost on the default port (2947) and watches all devices opened 
 gpsd\&.
 .SH "OPTIONS"
 .PP
-\-D [debuglevel] set debug level to [debuglevel]\&.
+\fB\-?\fR, \fB\-h\fR, \fB\-\-help\fR
+.RS 4
+Print a usage message and exit\&.
+.RE
 .PP
-\-f [filename] save RINEX into [filename]\&.
+\fB\-D LVL\fR, \fB\-debug LVL\fR
+.RS 4
+Set debug level to LVL\&.
+.RE
 .PP
-\-h makes
-gpsrinex
-print a usage message and exit\&.
+\fB\-f FILE\fR, \fB\-\-fileout FILE\fR
+.RS 4
+save RINEX into FILE\&.
+.RE
 .PP
-\-i [interval] wait [interval] seconds between epochs\&. OPUS accepts intervals of 1, 2, 3, 5, 10, 15 or,30 seconds\&. OPUS then reduces the data to 30 second intervals\&. Defeault is 30\&.
+\fB\-i SECS\fR, \fB\-\-interval SECS\fR
+.RS 4
+wait [interval] seconds between epochs\&. The interval can be specified to the millisecond\&. OPUS accepts intervals of 1, 2, 3, 5, 10, 15 or,30 seconds\&. OPUS then reduces the data to 30 second intervals\&. Default is 30\&.000\&.
+.RE
 .PP
-\-n [count] causes [count] epochs to be output\&. OPUS requires a minimum af 15 minutes, and a maximum of 48 hours, of data\&.
+\fB\-n COUNT\fR, \fB\-\-count COUNT\fR
+.RS 4
+Causes COUNT epochs to be output\&. OPUS requires a minimum af 15 minutes, and a maximum of 48 hours, of data\&.
+.RE
 .PP
-\-V makes
+\fB\-V\fR, \fB\-\-version\fR
+.RS 4
+makes
 gpsrinex
 print its version and exit\&.
+.RE
+.PP
+The following options set strings that are placed in the generated RINEX 3 obs file\&. They do not change how gpsrinex computes anything\&.
+.PP
+\fB\-\-agency AGENCY\fR
+.RS 4
+The name of the agency creating the current file\&.
+.RE
+.PP
+\fB\-\-ant_num NUMBER\fR
+.RS 4
+The antenna serial number\&.
+.RE
+.PP
+\fB\-\-ant_type TYPE\fR
+.RS 4
+The antenna type\&.
+.RE
+.PP
+\fB\-\-marker_name NAME\fR
+.RS 4
+The marker name\&.
+.RE
+.PP
+\fB\-\-marker_type TYPE\fR
+.RS 4
+The marker type
+.RE
+.PP
+\fB\-\-observer OBSERVER\fR
+.RS 4
+The name of the observer (you)\&.
+.RE
+.PP
+\fB\-\-rec_num NUM\fR
+.RS 4
+The receiver serial number\&.
+.RE
+.PP
+\fB\-\-rec_type TYPE\fR
+.RS 4
+The receiver type\&.
+.RE
+.PP
+\fB\-\-rec_vers VERS\fR
+.RS 4
+The receiver version\&.
+.RE
+.PP
+The following options set floating point numbers that are placed in the generated RINEX 3 obs file\&. They do not change how gpsrinex computes anything\&.
+.PP
+\fB\-\-ant_e EASTING\fR
+.RS 4
+The antenna easting from marker in meters\&.
+.RE
+.PP
+\fB\-\-ant_h HEIGHT\fR
+.RS 4
+The antenna height from marker in meters\&.
+.RE
+.PP
+\fB\-\-ant_n NORTHING\fR
+.RS 4
+The antenna northing from marker in meters\&.
+.RE
 .SH "EXAMPLES"
 .PP
 Example 1:
@@ -197,7 +293,7 @@ finishes, upload the file today\&.obs to your favorite PPP service\&.
 .PP
 Example 2:
 .PP
-Collect raw masurement data from a remote gpsd\&. The process it later with
+Collect raw measurement data from a remote gpsd\&. The process it later with
 gpsrinex
 and
 gpsprof\&.
@@ -240,7 +336,7 @@ gpsrinex\&. Use \-n 10000000 so that all the data from the raw file is used::
 .RS 4
 .\}
 .nf
-gpsrinex \-i 30 \-n 1000000
+gpsrinex \-i 30 \-n 1000000 :3000
 .fi
 .if n \{\
 .RE
@@ -252,11 +348,11 @@ to send the data to
 gpsprof\&.
 .SH "SEE ALSO"
 .PP
-One service known to work with obsrinex output is at: https://webapp\&.geod\&.nrcan\&.gc\&.ca/geod/tools\-outils/ppp\&.php
+One service known to work with gbsrinex output is at: https://webapp\&.geod\&.nrcan\&.gc\&.ca/geod/tools\-outils/ppp\&.php
 .PP
 OPUS requires 2 frequency observation files\&. https://www\&.ngs\&.noaa\&.gov/OPUS/
 .PP
-The curious can find the RINEX 3\&.03 format described here: ftp://igs\&.org/pub/data/format/rinex303_update1\&.pdf
+The curious can find the RINEX 3\&.04 format described here: ftp://igs\&.org/pub/data/format/rinex304\&.pdf
 .PP
 \fBgpsd\fR(8),
 \fBgpsfake\fR(1),

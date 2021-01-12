@@ -2,12 +2,12 @@
 .\"     Title: zerk
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 18 Sep 2018
+.\"      Date: 6 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "ZERK" "1" "18 Sep 2018" "The GPSD Project" "GPSD Documentation"
+.TH "ZERK" "1" "6 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -48,12 +48,19 @@ can decode common GREIS messages, poll the GPS status, enable and disable GPS fe
 .PP
 The program accepts the following options:
 .PP
-\-c COMMAND
+\fB\-?\fR, \fB\-h\fR
+.RS 4
+Makes
+zerk
+print a usage message and exit\&.
+.RE
+.PP
+\fB\-c COMMAND\fR
 .RS 4
 Send a text string to the GPS\&. Accepts one parameter, COMMAND, the command string to send to the GPS\&. The string is sent verbatim, except a newline is appended\&.
 .RE
 .PP
-\-d OPTION
+\fB\-d OPTION\fR
 .RS 4
 Disable an option in the GPS\&. Accepts one parameter, OPTION, the option to disable\&.
 zerk
@@ -125,31 +132,24 @@ Disable all SNR messages, except [EC]\&. The messages disabled are: [E1], [E2], 
 .RE
 .RE
 .PP
-\-e OPTION
+\fB\-e OPTION\fR
 .RS 4
 Enable an option in the GPS\&. Accepts one parameter, OPTION, the option to enable\&.
 zerk
 will exit after the GPS acknowledges the command, unless the \-W is given\&. \-e accepts the same OPTIONs as \-d, except the action is to enable the option\&.
 .RE
 .PP
-\-f FILE
+\fB\-f FILE\fR
 .RS 4
 Connect to a file or device\&. Accepts one parameter, FILE, the file or device to open\&. Files are opened read\-only\&. Character devices are opened read/write, unless the \-r parameter is given\&. Requires the pyserial module\&.
 .RE
 .PP
-\-h
+\fB\-O OAF\fR
 .RS 4
-Makes
-zerk
-print a usage message and exit\&.
+Load an Option Authorization File (OAF) into the GPS\&. Accepts one parameter, OAF, command file to read\&. The OAF is just a special case of a \*(Aq\&.jpo\*(Aq (GREIS command file)\&. \-O will send any valid \&.jpo file to the GPS\&.
 .RE
 .PP
-\-O OAF
-.RS 4
-Load an Option Authorization File (OAF) into the GPS\&. Accepts one parameter, OAF, command file to read\&. The OAF is just a special case of a \&.jpo (GREIS command file)\&. \-O will send any valid \&.jpo file to the GPS\&.
-.RE
-.PP
-\-p PRESET
+\fB\-p PRESET\fR
 .RS 4
 Send a preset command the GPS\&. Accepts one parameter, PRESET, the name of the command to send\&.
 zerk
@@ -167,7 +167,7 @@ Poll the enabled constellations\&.
 .PP
 DM
 .RS 4
-Disable all periodic GREIS messages\&.\&.
+Disable all periodic GREIS messages\&.
 .RE
 .PP
 ID
@@ -211,67 +211,55 @@ Poll GPS version\&.
 .RE
 .RE
 .PP
-\-r
+\fB\-r\fR
 .RS 4
 Read only\&. Do not send anything to the GPS\&.
 .RE
 .PP
-\-R RAW
+\fB\-R RAW\fR
 .RS 4
 Save all raw data from the GPS into the file RAW\&.
 .RE
 .PP
-\-S SPEED
+\fB\-S SPEED\fR
 .RS 4
 Configure the GPS serial speed to SPEED bps\&.
 .RE
 .PP
-\-s SPEED
+\fB\-s SPEED\fR
 .RS 4
 Set local serial port speed to SPEED bps\&. Default 115,200 bps\&.
 .RE
 .PP
-\-V
+\fB\-V\fR
 .RS 4
 Print
 zerk
 version and exit\&.
 .RE
 .PP
-\-v VERBOSITY
+\fB\-v VERBOSITY\fR
 .RS 4
 Set verbosity level to VERBOSITY\&. Verbosity can be from 0 (very quiet), to 4 (very noisy)\&. Default 2\&.
 .RE
 .PP
-\-v VERBOSITY
-.RS 4
-Set verbosity level to VERBOSITY\&. Verbosity can be from 0 (very quiet), 2 (decode messages), to 4 (very noisy)\&. Default 1\&.
-.RE
-.PP
-\-W
+\fB\-W\fR
 .RS 4
 Force waiting the entire wait time\&. No early exit for completion of \-d, \-e or \-p command\&.
 .RE
 .PP
-\-w WAIT
+\fB\-w WAIT\fR
 .RS 4
 Wait for WAIT seconds before exiting\&. Will exit early on command completion of \-d, \-e or \-p command, unless \-W is given\&. Default 2\&.0 second\&.
 .RE
 .PP
-[server[:port[:device]]]
+\fB[server[:port[:device]]]\fR
 .RS 4
 By default,
 zerk
 collects data from all compatible devices on localhost, using the default GPSD port 2947\&. An optional argument may specify a server to get data from\&. A colon\-separated suffix is taken as a port number\&. If there is a second colon\-separated suffix, that is taken as a specific device name to be watched\&. Further details on the
 \fBgps\fR(1)
 man page\&.
-.RE
-.PP
-\-?
-.RS 4
-Makes
-zerk
-print a usage message and exit\&.
 .RE
 .SH "ENVIRONMENT"
 .PP

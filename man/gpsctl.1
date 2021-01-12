@@ -2,12 +2,12 @@
 .\"     Title: gpsctl
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 29 Oct 2006
+.\"      Date: 6 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "GPSCTL" "1" "29 Oct 2006" "The GPSD Project" "GPSD Documentation"
+.TH "GPSCTL" "1" "6 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,11 +31,11 @@
 gpsctl \- control the modes of a GPS
 .SH "SYNOPSIS"
 .HP \w'\fBgpsctl\fR\ 'u
-\fBgpsctl\fR [\-h] [\-b | \-n | \-r] [\-x\ \fIcontrol\fR] [\-e] [\-f] [\-l] [\-s\ \fIspeed\fR] [\-t\ \fIdevicetype\fR] [\-R] [\-D\ \fIdebuglevel\fR] [\-V] [\fIserial\-port\fR]
+\fBgpsctl\fR [\-? | \-\-binary | \-\-nmea | \-\-reset] [\-\-debug\ \fILVL\fR] [\-\-direct] [\-\-echo] [\-\-help] [\-\-list] [\-\-rate] [\-\-rmshm] [\-\-rate\ \fIrate\fR] [\-\-ship\ \fIcontrol\fR] [\-\-speed\ \fIspeed\fR] [\-\-timeout\ \fIdevicetype\fR] [\-\-version] [\-b | \-n | \-r] [\-D\ \fILVL\fR] [\-c\ \fIrate\fR] [\-e] [\-f] [\-h] [\-l] [\-R] [\-s\ \fIspeed\fR] [\-t\ \fIdevicetype\fR] [\-V] [\-x\ \fIcontrol\fR] [\fIserial\-port\fR]
 .SH "DESCRIPTION"
 .PP
 gpsctl
-can switch a dual\-mode GPS between NMEA and vendor\-binary modes\&. It can also be used to set the device baudrate\&. Note: Not all devices have these capabilities\&.
+can switch a dual\-mode GPS between NMEA and vendor\-binary modes\&. It can also be used to set the device baud rate\&. Note: Not all devices have these capabilities\&.
 .PP
 If you have only one GPS attached to your machine, and gpsd is running, it is not necessary to specify the device;
 gpsctl
@@ -48,86 +48,86 @@ is not running, the device specification is required, and you will need to be ru
 .PP
 The program accepts the following options:
 .PP
-\-b
+\fB\-?\fR, \fB\-h\fR, \fB\-\-help\fR
+.RS 4
+Display program usage and exit\&.
+.RE
+.PP
+\fB\-b\fR, \fB\-\-binary\fR
 .RS 4
 Put the GPS into native (binary) mode\&.
 .RE
 .PP
-\-c
+\fB\-c RATE\fR, \fB\-\-rate RATE\fR
 .RS 4
 Change the GPS\*(Aqs cycle time\&. Units are seconds\&. Note, most GPSes have a fixed cycle time of 1 second\&.
 .RE
 .PP
-\-e
+\fB\-D LVL\fR, \fB\-\-debug LVL\fR
+.RS 4
+Set level of debug messages\&.
+.RE
+.PP
+\fB\-e\fR, \fB\-\-echo\fR
 .RS 4
 Generate the packet from any other arguments specified and ship it to standard output instead of the device\&. This switch can be used with the
 \fB\-t\fR
 option without specifying a device\&. Note: the packet data for a binary prototype will be raw, not ASCII\-ized in any way\&.
 .RE
 .PP
-\-f
+\fB\-f\fR, \fB\-\-force\fR
 .RS 4
 Force low\-level access (not through the daemon)\&.
 .RE
 .PP
-\-l
+\fB\-l\fR, \fB\-\-list\fR
 .RS 4
 List a table showing which option switches can be applied to which device types, and exit\&.
 .RE
 .PP
-\-n
+\fB\-n\fR, \fB\-\-nmea\fR
 .RS 4
 Put GPS into NMEA mode\&.
 .RE
 .PP
-\-r
+\fB\-r\fR, \fB\-\-reset\fR
 .RS 4
 Reset the GPS\&. Device port and type must be specified\&.
 .RE
 .PP
-\-s
+\fB\-R\fR, \fB\-\-rmshm\fR
+.RS 4
+Remove the GPSD shared\-memory segment used for SHM export\&. This option will normally only be of interest to GPSD developers\&.
+.RE
+.PP
+\fB\-s SPEED\fR, \fB\-\-speed SPEED\fR
 .RS 4
 Set the baud rate at which the GPS emits packets\&.
 .sp
 Use this option with caution\&. On USB and Bluetooth GPSes it is also possible for serial mode setting to fail either because the serial adaptor chip does not support non\-8N1 modes or because the device firmware does not properly synchronize the serial adaptor chip with the UART on the GPS chipset when the speed changes\&. These failures can hang your device, possibly requiring a GPS power cycle or (in extreme cases) physically disconnecting the NVRAM backup battery\&.
 .RE
 .PP
-\-t
+\fB\-t TYPE\fR, \fB\-\-type TYPE\fR
 .RS 4
 Force the device type\&.
 .RE
 .PP
-\-x
+\fB\-T TIMEOUT\fR, \fB\-\-timeout TIMEOUT\fR
+.RS 4
+Change the sampling timeout\&. Defaults to 8 seconds, which should always be sufficient to get an identifying packet from a device emitting at the normal rate of 1 per second\&.
+.RE
+.PP
+\fB\-V\fR, \fB\-\-version\fR
+.RS 4
+Display program version and exit\&.
+.RE
+.PP
+\fB\-x STR\fR, \fB\-\-ship STR\fR
 .RS 4
 Send a specified control string to the GPS;
 gpsctl
 will provide packet headers and trailers and checksum as appropriate for binary packet types, and whatever checksum and trailer is required for text packet types\&. (You must include the leading $ for NMEA packets\&.) When sending to a UBX device, the first two bytes of the string supplied will become the message class and type, and the remainder the payload\&. When sending to a Navcom NCT or Trimble TSIP device, the first byte is interpreted as the command ID and the rest as payload\&. When sending to a Zodiac device, the first two bytes are used as a message ID of type little\-endian short, and the remainder as payload in byte pairs interpreted as little\-endian short\&. For all other supported binary GPSes (notably including SiRF) the string is taken as the entire message payload and wrapped with appropriate header, trailer and checksum bytes\&. C\-style backslash escapes in the string, notably \exNN for hex, will be interpreted; additionally, \ee will be replaced with ESC\&. This switch implies
 \fB\-f\fR\&.
-.RE
-.PP
-\-T
-.RS 4
-Change the sampling timeout\&. Defaults to 8 seconds, which should always be sufficient to get an identifying packet from a device emitting at the normal rate of 1 per second\&.
-.RE
-.PP
-\-R
-.RS 4
-Remove the GPSD shared\-memory segment used for SHM export\&. This option will normally only be of interest to GPSD developers\&.
-.RE
-.PP
-\-h
-.RS 4
-Display program usage and exit\&.
-.RE
-.PP
-\-D
-.RS 4
-Set level of debug messages\&.
-.RE
-.PP
-\-V
-.RS 4
-Display program version and exit\&.
 .RE
 .PP
 The argument of the forcing option,
@@ -142,7 +142,8 @@ In low\-level mode, if the device identifies as a Generic NMEA, use the selected
 .PP
 If no options are given, the program will display a message identifying the GPS type of the selected device and exit\&.
 .PP
-Reset (\-r) operations must stand alone; others can be combined\&. Multiple options will be executed in this order: mode changes (\-b and \-n) first, speed changes (\-s) second, and control\-string sends (\-c) last\&.
+Reset (\fB\-r\fR) operations must stand alone; others can be combined\&. Multiple options will be executed in this order: mode changes (\fB\-b\fR
+and \-\fBn\fR) first, speed changes (\fB\-s\fR) second, and control\-string sends (\fB\-c\fR) last\&.
 .SH "ENVIRONMENT VARIABLES"
 .PP
 By setting the environment variable

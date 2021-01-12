@@ -2,12 +2,12 @@
 .\"     Title: gpsfake
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 12 Feb 2005
+.\"      Date: 10 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "GPSFAKE" "1" "12 Feb 2005" "The GPSD Project" "GPSD Documentation"
+.TH "GPSFAKE" "1" "10 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,7 +31,7 @@
 gpsfake \- test harness for gpsd, simulating a GPS
 .SH "SYNOPSIS"
 .HP \w'\fBgpsfake\fR\ 'u
-\fBgpsfake\fR [\-1] [\-h] [\-b] [\-c\ \fIinterval\fR] [\-i] [\-D\ \fIdebuglevel\fR] [\-l] [\-m\ \fImonitor\fR] [\-g] [\-G] [\-n] [\-o\ \fIoptions\fR] [\-p] [\-P\ \fIport\fR] [\-q] [\-r\ \fIinitcmd\fR] [\-s\ \fIspeed\fR] [\-S] [\-u] [\-t] [\-T] [\-v] [\-W\ \fItimeout\fR] [\fIlogfile\fR...]
+\fBgpsfake\fR [\-?] [\-\-baton] [\-\-cycle\ \fIinterval\fR] [\-\-gdb] [\-\-help] [\-\-initcmd\ \fIinitcmd\fR] [\-\-linedump] [\-\-lldb] [\-\-monitor\ \fImonitor\fR] [\-\-nowait] [\-\-options=\fIoptions\fR] [\-\-pipe] [\-\-port\ \fIport\fR] [\-\-predump] [\-\-promptme] [\-\-quiet] [\-\-singleshot] [\-\-slow] [\-\-speed\ \fIspeed\fR] [\-\-tcp] [\-\-timeout\ \fItimeout\fR] [\-\-udp] [\-\-verbose] [\-\-version] [\-1] [\-b] [\-c\ \fIinterval\fR] [\-D\ \fIdebuglevel\fR] [\-g] [\-G] [\-h] [\-i] [\-l] [\-m\ \fImonitor\fR] [\-n] [\-o=\fIoptions\fR] [\-p] [\-P\ \fIport\fR] [\-q] [\-r\ \fIinitcmd\fR] [\-S] [\-s\ \fIspeed\fR] [\-t] [\-T] [\-u] [\-v] [\-V] [\-W\ \fItimeout\fR] [\fIlogfile\fR...]
 .SH "DESCRIPTION"
 .PP
 gpsfake
@@ -86,105 +86,161 @@ gpsd
 instance is run in foreground\&. The thread sending fake GPS data to the daemon is run in background\&.
 .SH "OPTIONS"
 .PP
-With the \-1 option, the logfile is interpreted once only rather than repeatedly\&. This option is intended to facilitate regression testing\&.
+\fB\-?\fR, \fB\-h\fR, \fB\-\-help\fR
+.RS 4
+Print a usage message and exit\&.
+.RE
 .PP
-The
-\fB\-b\fR
-enables a twirling\-baton progress indicator on standard error\&. At termination, it reports elapsed time\&.
+\fB\-1\fR, \fB\-\-singleshot\fR
+.RS 4
+The logfile is interpreted once only rather than repeatedly\&. This option is intended to facilitate regression testing\&.
+.RE
 .PP
-The
-\fB\-c\fR
-sets the delay between sentences in seconds\&. Fractional values of seconds are legal\&. The default is zero (no delay)\&.
+\fB\-b\fR, \fB\-\-baton\fR
+.RS 4
+Enable a twirling\-baton progress indicator on standard error\&. At termination, it reports elapsed time\&.
+.RE
 .PP
-The
-\fB\-l\fR
-makes the program dump a line or packet number just before each sentence is fed to the daemon\&. If the sentence is textual (e\&.g\&. NMEA), the text is dumped as well\&. If not, the packet will be dumped in hexadecimal (except for RTCM packets, which aren\*(Aqt dumped at all)\&. This option is useful for checking that gpsfake is getting packet boundaries right\&.
+\fB\-c COUNT\fR, \fB\-\-cycle COUNT\fR
+.RS 4
+Sets the delay between sentences in seconds\&. Fractional values of seconds are legal\&. The default is zero (no delay)\&.
+.RE
 .PP
-The
-\fB\-i\fR
-is for single\-stepping through logfiles\&. It dumps the line or packet number (and the sentence if the protocol is textual) followed by "? "\&. Only when the user keys Enter is the line actually fed to
+\fB\-d LVL\fR, \fB\-\-debug LVL\fR
+.RS 4
+Pass a
+\fB\-D\fR
+option to the daemon: thus
+\fB\-D 4\fR
+is shorthand for
+\fB\-o="\-D 4"\fR\&.
+.RE
+.PP
+\fB\-g\fR, \fB\-G\fR, \fB\-\-gdb\fR, \fB\-\-lldb\fR
+.RS 4
+Use the monitor facility to run the
+gpsd
+instance within gpsfake under control of gdb or lldb, respectively\&. They also disable the timeout on daemon inactivity, to allow for breakpointing\&. If necessary, the timeout can be reenabled by a subsequent
+\fB\-W\fR
+or
+\fB\-\-wait\fR
+\&. If xterm and $DISPLAY are available, these options launch the debugger in a separate xterm window, to separate the debugger dialog from the program output, but otherwise run it directly\&. In the gdb case,
+\fB\-tui\fR
+is used with xterm but not otherwise, since curses and program output don\*(Aqt play nicely together\&. Although lldb lacks an equivalent option, some versions have a \*(Aqgui\*(Aq command\&.
+.RE
+.PP
+\fB\-i\fR, \fB\-\-promptme\fR
+.RS 4
+Single\-step through logfiles\&. It dumps the line or packet number (and the sentence if the protocol is textual) followed by "? "\&. Only when the user keys Enter is the line actually fed to
 gpsd\&.
+.RE
 .PP
-The
-\fB\-m\fR
-specifies a monitor program inside which the daemon should be run\&. This option is intended to be used with
+\fB\-l\fR, \fB\-\-linedump\fR
+.RS 4
+Print a line or packet number just before each sentence is fed to the daemon\&. If the sentence is textual (e\&.g\&. NMEA), the text is printed as well\&. If not, the packet will be printed in hexadecimal (except for RTCM packets, which aren\*(Aqt dumped at all)\&. This option is useful for checking that gpsfake is getting packet boundaries right\&.
+.RE
+.PP
+\fB\-m PROG\fR, \fB\-\-monitor PROG\fR
+.RS 4
+Specify a monitor program (PROG) inside which the daemon should be run\&. This option is intended to be used with
 \fBvalgrind\fR(1),
 \fBgdb\fR(1)
 and similar programs\&.
+.RE
 .PP
-The
-\fB\-g\fR
-and
-\fB\-G\fR
-options use the monitor facility to run the
-gpsd
-instance within gpsfake under control of gdb or lldb, respectively\&. They also disable the timeout on daemon inactivity, to allow for breakpointing\&. If necessary, the timeout can be reenabled by a subsequent
-\fB\-W\fR\&.
+\fB\-n\fR, \fB\-\-nowait\fR
+.RS 4
+Pass
+\fB\-n\fR
+to the daemon to start the daemon reading the GPS without waiting for a client (equivalent to
+\fB\-o="\-n"\fR)\&.
+.RE
 .PP
-The
-\fB\-o\fR
-specifies options to pass to the daemon\&. The \-n option passes \-n to start the daemon reading the GPS without waiting for a client (equivalent to \-o "\-n")\&. The
-\fB\-D\fR
-passes a \-D option to the daemon: thus \-D 4 is shorthand for \-o "\-D 4"\&.
+\fB\-o="OPTS"\fR, \fB\-\-option="OPTS"\fR
+.RS 4
+Specify options to pass to the daemon\&. The equal sign (=) and quotes are required so that gpsd options are not confused with gpsfake options\&. To start the daemon reading the GPS without waiting for a client use
+\fB\-o="\-n"\fR
+(equivalent to the
+\fB\-n\fR) which passes
+\fB\-n\fR
+to the gpsd daemon\&. The option
+\fB\-o="\-D 4"\fR
+passes a
+\fB\-D 4\fR
+to the daemon, equivalent to the using
+\fB\-D 4\fR\&.
+.RE
 .PP
-The \-p ("pipe") option sets watcher mode and dumps the NMEA and GPSD notifications generated by the log to standard output\&. This is useful for regression\-testing\&.
+\fB\-p\fR, \fB\-\-pipe\fR
+.RS 4
+Sets watcher mode and dump the NMEA and GPSD notifications generated by the log to standard output\&. This is useful for regression\-testing\&.
+.RE
 .PP
-The \-P ("port") option sets the daemon\*(Aqs listening port\&.
+\fB\-p PORT\fR, \fB\-\-port PORT\fR
+.RS 4
+Sets the daemon\*(Aqs listening port to PORT\&.
+.RE
 .PP
-The
-\fB\-q\fR
-tells gpsfake to suppress normal progress output and thus act in a quiet manner\&.
+\fB\-q\fR, \fB\-\-quiet\fR
+.RS 4
+Tell gpsfake to suppress normal progress output and thus act in a quiet manner\&.
+.RE
 .PP
-The
-\fB\-r\fR
-specifies an initialization command to use in pipe mode\&. The default is
+\fB\-r STR\fR, \fB\-\-clientinit STR\fR
+.RS 4
+Specify an initialization command to use in pipe mode\&. The default is
 \fB?WATCH={"enable":true,"json":true}\fR\&.
+.RE
 .PP
-The
-\fB\-s\fR
-sets the baud rate for the slave tty\&. The default is 4800\&.
+\fB\-s SPEED\fR, \fB\-\-speed SPEED\fR
+.RS 4
+Sets the baud rate for the slave tty\&. The default is 4800\&.
+.RE
 .PP
-The option \-S tells gpsfake to insert realistic delays in the test input rather than trying to stuff it through the daemon as fast as possible\&. This will make the test(s) run much slower, but avoids flaky failures due to machine lode and possible race conditions in the pty layer\&.
+\fB\-S\fR, \fB\-\-slow\fR
+.RS 4
+Tells gpsfake to insert realistic delays in the test input rather than trying to stuff it through the daemon as fast as possible\&. This will make the test(s) run much slower, but avoids flaky failures due to machine load and possible race conditions in the pty layer\&.
+.RE
 .PP
-The
-\fB\-t\fR
-forces the test framework to use TCP rather than pty devices\&. Besides being a test of TCP source handling, this may be useful for testing from within chroot jails where access to pty devices is locked out\&.
+\fB\-t\fR, \fB\-\-tcp\fR
+.RS 4
+Forces the test framework to use TCP rather than pty devices\&. Besides being a test of TCP source handling, this may be useful for testing from within chroot jails where access to pty devices is locked out\&.
+.RE
 .PP
-The
-\fB\-T\fR
-makes
+\fB\-T\fR, \fB\-\-sysinfo\fR
+.RS 4
+Makes
 gpsfake
-print some system information and then exits\&.
+print some system information and then exit\&.
+.RE
 .PP
-The
-\fB\-u\fR
-forces the test framework to use UDP rather than pty devices\&. Besides being a test of UDP source handling, this may be useful for testing from within chroot jails where access to pty devices is locked out\&.
+\fB\-u\fR, \fB\-\-udp\fR
+.RS 4
+Forces the test framework to use UDP rather than pty devices\&. Besides being a test of UDP source handling, this may be useful for testing from within chroot jails where access to pty devices is locked out\&.
+.RE
 .PP
-The
-\fB\-v\fR
-enables verbose progress reports to stderr\&. It is mainly useful for debugging
+\fB\-v\fR, \fB\-\-verbose\fR
+.RS 4
+Enable verbose progress reports to stderr\&. Use multiple times to increase verbosity\&. It is mainly useful for debugging
 gpsfake
 itself\&.
+.RE
 .PP
-The
-\fB\-W\fR
-("wait") option sets the timeout on daemon inactivity, in seconds\&. The default timeout is 60 seconds, and a value of 0 suppresses the timeout altogether\&. Note that the actual timeout is longer due to internal delays, typically by about 20 seconds\&.
+\fB\-w SEC\fR, \fB\-\-wait SEC\fR
+.RS 4
+Set the timeout on daemon inactivity, in seconds\&. The default timeout is 60 seconds, and a value of 0 suppresses the timeout altogether\&. Note that the actual timeout is longer due to internal delays, typically by about 20 seconds\&.
+.RE
 .PP
-The
-\fB\-x\fR
-dumps packets as
+\fB\-x\fR, \fB\-\-predump\fR
+.RS 4
+Dump packets as
 gpsfake
 gathers them\&. It is mainly useful for debugging
 gpsfake
 itself\&.
+.RE
 .PP
-The
-\fB\-h\fR
-makes
-gpsfake
-print a usage message and exit\&.
-.PP
-The argument must be the name of a file containing the data to be cycled at the device\&.
+The last argument(s) must be the name of a file or files containing the data to be cycled at the device\&.
 gpsfake
 will print a notification each time it cycles\&.
 .PP
@@ -233,6 +289,11 @@ from the gpsd distribution, or any other application which is able to create a c
 If
 gpsfake
 exits with "Cannot execute gpsd: executable not found\&." the environment variable GPSD_HOME can be set to the path where gpsd can be found\&. (instead of adding that folder to the PATH environment variable
+.SH "ENVIRONMENT"
+.PP
+For unknown reasons
+gpsfake
+may sometimes time out and fail\&. Set the WRITE_PAD environment value to a larger value to avoid this issue\&. A starting point might be "WRITE_PAD = 0\&.005"\&. Values as large os 0\&.200 may be required\&.
 .SH "SEE ALSO"
 .PP
 \fBgpsd\fR(8),

@@ -12,6 +12,7 @@ Build-Depends: debhelper (>= 11),
  libusb-1.0-0-dev,
  libdbus-1-dev, libglib2.0-dev, libdbus-glib-1-dev, makedev,
  libbluetooth-dev [linux-any],
+ python3-matplotlib, python3-gps, python3-gi, python3-cairo, gir1.2-gtk-3.0, python3-serial, python3-gi-cairo,
  qtbase5-dev,
  lsb-release, bc,
  dpkg-dev (>= 1.15.6),
@@ -22,12 +23,14 @@ Build-Depends: debhelper (>= 11),
  dh-exec,
  pps-tools (>= 0.20120406+g0deb9c7e-2~) [linux-any],
  pkg-config,
- asciidoc
+ asciidoc,
+ asciidoctor,
+ libsystemd-dev [linux-any],
+ libudev-dev [linux-any],
 Standards-Version: 4.2.1
 Homepage: http://www.catb.org/gpsd/
-Vcs-Browser: https://github.com/bzed/pkg-gpsd
-Vcs-Git: https://github.com/bzed/pkg-gpsd.git
-X-Python3-Version: >= 3.5
+Vcs-Browser: https://salsa.debian.org/debian-gps-team/pkg-gpsd/
+Vcs-Git: https://salsa.debian.org/debian-gps-team/pkg-gpsd.git
 
 Package: gpsd
 Architecture: any
@@ -55,21 +58,6 @@ Description: Global Positioning System - daemon
  This also includes common tools ubxtool and gpsctl for device configuration
  of the local hardware as well as a ntpshmmon to check generated refclock data.
 
-Package: gpsd-dbg
-Architecture: any
-Section: debug
-Suggests: gpsd-dbgsym
-Depends: ${shlibs:Depends}, ${misc:Depends}, python3, ${python3:Depends},
- libgpsLIBGPSSONAME (= ${binary:Version}) | gpsd (= ${binary:Version}) | gpsd-clients (= ${binary:Version}) | python3-gps (= ${binary:Version})
-Description: Global Positioning System - debugging symbols
- The gpsd service daemon can monitor one or more GPS devices connected to
- a host computer, making all data on the location and movements of the
- sensors available to be queried on TCP port 2947.
- .
- This package contains the python debug modules and some test tools
- to the debug the behaviour of gpsd. Debug symbols are being shipped
- in the dbgsym package.
-
 Package: gpsd-tools
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends},
@@ -90,7 +78,7 @@ Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends},
  libgpsLIBGPSSONAME (= ${binary:Version}),
  gpsd-tools (= ${binary:Version}),
- python3-gps, python3-gi, python3-cairo, gir1.2-gtk-3.0, python3-serial, python3-gi-cairo, ${python3:Depends},
+ python3-matplotlib, python3-gps, python3-gi, python3-cairo, gir1.2-gtk-3.0, python3-serial, python3-gi-cairo, ${python3:Depends},
  python3
 Suggests: gpsd
 Breaks: python-gps, gpsd-tools (<< 3.20-10)
@@ -102,7 +90,6 @@ Description: Global Positioning System - clients
  .
  This package contains auxiliary tools and example clients for monitoring,
  testing, latency-profiling, device configuration and simulating gpsd.
-
 
 Package: python3-gps
 Architecture: any
@@ -141,6 +128,7 @@ Description: Global Positioning System - library
 Package: libgps-dev
 Architecture: any
 Section: libdevel
+Multi-Arch: same
 Depends: libgpsLIBGPSSONAME (= ${binary:Version}), ${misc:Depends}, pkg-config
 Description: Global Positioning System - development files
  The gpsd service daemon can monitor one or more GPS devices connected to

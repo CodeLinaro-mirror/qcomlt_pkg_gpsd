@@ -2,12 +2,12 @@
 .\"     Title: libgps
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 4 Feb 2019
+.\"      Date: 6 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "LIBGPS" "3" "4 Feb 2019" "The GPSD Project" "GPSD Documentation"
+.TH "LIBGPS" "3" "6 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -166,7 +166,7 @@ Disable the reporting modes specified by the other WATCH_ flags\&.
 .PP
 WATCH_ENABLE
 .RS 4
-Disable the reporting modes specified by the other WATCH_ flags\&. This is the default\&.
+Enable the reporting modes specified by the other WATCH_ flags\&. This is the default\&.
 .RE
 .PP
 WATCH_JSON
@@ -206,7 +206,7 @@ Force issuing a W or R command and getting old\-style responses\&. Warning: this
 .PP
 WATCH_DEVICE
 .RS 4
-Restrict watching to a specified device, path given as second argument\&.
+Restrict watching to a specified device\&. The device path string is given as the third argument (data)\&.
 .RE
 .PP
 \fBgps_errstr()\fR

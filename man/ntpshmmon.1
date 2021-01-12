@@ -2,12 +2,12 @@
 .\"     Title: ntpshmmon
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 21 Dec 2018
+.\"      Date: 5 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "NTPSHMMON" "1" "21 Dec 2018" "The GPSD Project" "GPSD Documentation"
+.TH "NTPSHMMON" "1" "5 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,7 +31,7 @@
 ntpshmmon \- capture samples from gpsd or other ntpd refclock sources
 .SH "SYNOPSIS"
 .HP \w'\fBntpshmmon\fR\ 'u
-\fBntpshmmon\fR [\-?] [\-h] [\-n\ \fInsamples\fR] [\-o] [\-s] [\-t\ \fInseconds\fR] [\-v] [\-V]
+\fBntpshmmon\fR [\-?] [\-\-count\ \fICOUNT\fR] [\-\-help] [\-\-offset] [\-\-rmshm] [\-\-seconds\ \fISEC\fR] [\-\-verbose] [\-\-version] [\-h] [\-n\ \fICOUNT\fR] [\-o] [\-s] [\-t\ \fISEC\fR] [\-v] [\-V]
 .SH "DESCRIPTION"
 .PP
 This program monitors the shared\-memory segments updated by
@@ -62,7 +62,7 @@ sample NTP3 1424926258\&.995647636 1424926258\&.995406476 1424926259\&.000000000
 .PP
 The output always begins with a header line expressing the version of the output format; the version line begins with "ntpshmmon version" and is followed by a numeric version field\&.
 .PP
-The remainder of the file is either commments or sample lines\&. A comment line begins with a # and should ignored by programs that interpret this format\&.
+The remainder of the file is either comments or sample lines\&. A comment line begins with a # and should be ignored by programs that interpret this format\&.
 .PP
 The fields of a sample line are as follows:
 .sp
@@ -148,42 +148,37 @@ In these fields, "clock time" is the high\-precision system clock time measured 
 If the \-o option is used, the "Seen@" column is replaced with the "Offset" column\&. The "Offset" is the difference between "Clock" and "Real" times\&.
 .SH "OPTIONS"
 .PP
-\-?
+\fB\-?\fR, \fB\-h\fR, \fB\-\-help\fR
 .RS 4
 Display program usage and exit\&.
 .RE
 .PP
-\-h
+\fB\-n COUNT\fR, \fB\-\-count COUNT\fR
 .RS 4
-Display program usage and exit\&.
+Set maximum number of samples to collect to COUNT\&.
 .RE
 .PP
-\-n
-.RS 4
-Set maximum number of samples to collect\&.
-.RE
-.PP
-\-o
+\fB\-o\fR, \fB\-\-offset\fR
 .RS 4
 Replace the "Seen@" column with the "Offset" column\&. The "Offset" is the difference between "Clock" and "Real" times\&.
 .RE
 .PP
-\-s
+\fB\-s\fR, \fB\-\-rmshm\fR
 .RS 4
 Remove all SHM segments used by GPSD\&. This option will normally only be of interest to GPSD developers\&.
 .RE
 .PP
-\-t
+\fB\-t SECONDS\fR, \fB\-\-seconds SECONDS\fR
 .RS 4
-Set maximum time to collect samples in seconds\&.
+Set maximum time to collect samples in seconds to SECONDS\&.
 .RE
 .PP
-\-v
+\fB\-v\fR, \fB\-\-verbose\fR
 .RS 4
 Enable verbose status messages\&.
 .RE
 .PP
-\-V
+\fB\-V\fR, \fB\-\-version\fR
 .RS 4
 Display program version and exit\&.
 .RE

@@ -2,12 +2,12 @@
 .\"     Title: gpsmon
 .\"    Author: [see the "AUTHOR" section]
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 17 Feb 2009
+.\"      Date: 6 December 2020
 .\"    Manual: GPSD Documentation
 .\"    Source: The GPSD Project
 .\"  Language: English
 .\"
-.TH "GPSMON" "1" "17 Feb 2009" "The GPSD Project" "GPSD Documentation"
+.TH "GPSMON" "1" "6 December 2020" "The GPSD Project" "GPSD Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,7 +31,7 @@
 gpsmon \- real\-time GPS packet monitor and control utility
 .SH "SYNOPSIS"
 .HP \w'\fBgpsmon\fR\ 'u
-\fBgpsmon\fR [\-L] [\-V] [\-h] [\-n] [\-a] [\-l\ \fIlogfile\fR] [\-t\ \fIdriver\-prefix\fR] [[\ \fIserver\fR\ [\fI:port\fR\ [\fI:device\fR]]\ |\ \fIdevice\fR]] [\-D\ \fIdebuglevel\fR]
+\fBgpsmon\fR [\-?] [\-\-debug\ \fILVL\fR] [\-\-help] [\-\-list] [\-\-logfile\ \fIFILE\fR] [\-\-nmea] [\-\-nocurses] [\-\-type\ \fITYPE\fR] [\-\-version] [\-a] [\-D\ \fILVL\fR] [\-h] [\-L] [\-l\ \fIFILE\fR] [\-n] [\-t\ \fITYPE\fR] [\-V] [[\ \fIserver\fR\ [\fI:port\fR\ [\fI:device\fR]]\ |\ \fIdevice\fR\ ]]
 .SH "DESCRIPTION"
 .PP
 gpsmon
@@ -51,9 +51,6 @@ to work around this\&.
 .PP
 gpsmon
 is a designed to run in a terminal emulator with a minimum 25x80 size; the non\-GUI interface is a design choice made to accommodate users operating in constrained environments and over telnet or ssh connections\&. If run in a larger window, the size of the packet\-log window will be increased to fit\&.
-.PP
-gpsmon
-accepts an \-h option that displays a usage message, or a \-V option to dump the package version and exit\&.
 .PP
 This program may be run in either of two modes, as a client for the
 gpsd
@@ -81,30 +78,55 @@ Look at port 2317 at the specified IPv4 address, collecting data from attached s
 Look at port 2317 at the specified IPv6 address, collecting data from attached serial device 5\&.
 .RE
 .PP
+After startup (without
+\fB\-a, \-\-nocurses\fR), the top part of the screen reports the contents of several especially interesting packet types\&. The "PPS" field, if nonempty, is the delta between the last 1PPS top of second and the system clock at that time\&.
+.PP
+The bottom half of the screen is a scrolling hex dump of all packets the GPS is issuing\&. If the packet type is textual, any trailing CR/LF is omitted\&. Dump lines beginning >>> represent control packets sent to the GPS\&. Lines consisting of "PPS" surrounded by dashes, if present, indicate 1PPS and the start of the reporting cycle\&.
+.PP
 Unlike
 gpsd,
 gpsmon
-run in direct mode does not do its own device probing\&. Thus, in particular, if you point it at a GPS with a native binary mode that happens to be emitting NMEA, it won\*(Aqt identify the actual type unless the device emits a recognizable NMEA trigger sentence\&. The \-t and \-i options may help you\&.
+run in direct mode does not do its own device probing\&. Thus, in particular, if you point it at a GPS with a native binary mode that happens to be emitting NMEA, it won\*(Aqt identify the actual type unless the device emits a recognizable NMEA trigger sentence\&. The
+\fB\-t, \-\-type\fR
+option may help you\&.
+.SH "OPTIONS"
 .PP
-The \-F option is only valid in client mode; it specifies a control socket to which the program should send device control strings\&. You must specify a valid pathname of a Unix\-domain socket on your local filesystem\&.
+\fB\-?\fR, \fB\-h\fR, \fB\-\-help\fR
+.RS 4
+Print a usage message and exit\&.
+.RE
 .PP
-The \-D option enables packet\-getter debugging output and is probably only useful to developers of the GPSD code\&. Consult the packet\-getter source code for relevant values\&.
+\fB\-a\fR, \fB\-\-nocurses\fR
+.RS 4
+Enables a special debugging mode that does not use screen painting\&. Packets are dumped normally; any character typed suspends packet dumping and brings up a command prompt\&. This feature will mainly be of interest to GPSD developers\&.
+.RE
 .PP
-The \-L option lists a table showing which GPS device types
+\fB\-d LVL\fR, \fB\-\-debug LVL\fR
+.RS 4
+Enable packet\-getter debugging output and is probably only useful to developers of the GPSD code\&. Consult the packet\-getter source code for relevant values\&.
+.RE
+.PP
+\fB\-l FILE\fR, \fB\-\-logfile FILE\fR
+.RS 4
+Set up logging to a specified file (FILE) to start immediately on device open\&. This may be useful is, for example, you want to capture the startup message from a device that displays firmware version information there\&.
+.RE
+.PP
+\fB\-L\fR, \fB\-\-list\fR
+.RS 4
+Lists a table showing which GPS device types this
 gpsmon
 has built\-in support for, and which generic commands can be applied to which GPS types, and then exits\&. Note that this does not list type\-specific commands associated with individual GPS types\&.
+.RE
 .PP
-The \-l option sets up logging to a specified file to start immediately on device open\&. This may be useful is, for example, you want to capture the startup message from a device that displays firmware version information there\&.
+\fB\-n\fR, \fB\-\-nmea\fR
+.RS 4
+Force gpsmon to request NMEA0183 packets instead of the raw data stream from gpsd\&.
+.RE
 .PP
-The \-n option forces gpsmon to request NMEA0183 packets instead of the raw datastream from gpsd\&.
-.PP
-The \-t option sets up a fallback type\&. Give it a string that is a distinguishing prefix of exactly one driver type name; this will be used for mode, speed, and rate switching if the driver selected by the packet type lacks those capabilities\&. Most useful when the packet type is NMEA but the device is known to have a binary mode, such as SiRF binary\&.
-.PP
-The \-a option enables a special debugging mode that does not use screen painting\&. Packets are dumped normally; any character typed suspends packet dumping and brings up a command prompt\&. This feature will mainly be of interest to GPSD developers\&.
-.PP
-After startup (without \-a), the top part of the screen reports the contents of several especially interesting packet types\&. The "PPS" field, if nonempty, is the delta between the last 1PPS top of second and the system clock at that time\&.
-.PP
-The bottom half of the screen is a scrolling hex dump of all packets the GPS is issuing\&. If the packet type is textual, any trailing CR/LF is omitted\&. Dump lines beginning >>> represent control packets sent to the GPS\&. Lines consisting of "PPS" surrounded by dashes, if present, indicate 1PPS and the start of the reporting cycle\&.
+\fB\-t TYPE\fR, \fB\-\-type TYPE\fR
+.RS 4
+Set a fallback type (TYPE)\&. Give it a string that is a distinguishing prefix of exactly one driver type name; this will be used for mode, speed, and rate switching if the driver selected by the packet type lacks those capabilities\&. Most useful when the packet type is NMEA but the device is known to have a binary mode, such as SiRF binary\&.
+.RE
 .SH "COMMANDS"
 .PP
 The following device\-independent commands are available while
@@ -153,7 +175,7 @@ s
 .RS 4
 (Direct mode only\&.) Change baud rate\&. Follow it with a number interpreted as bits per second, for example "s9600"\&. The speed number may optionally be followed by a colon and a wordlength\-parity\-stopbits specification in the traditional style, e\&.g 8N1 (the default), 7E1, etc\&. Some devices don\*(Aqt support serial modes other than their default, so this command may fail with a message\&.
 .sp
-Use this command with caution\&. On USB and Bluetooth GPSes it is also possible for serial mode setting to fail either because the serial adaptor chip does not support non\-8N1 modes or because the device firmware does not properly synchronize the serial adaptor chip with the UART on the GPS chipset when the speed changes\&. These failures can hang your device, possibly requiring a GPS power cycle or (in extreme cases) physically disconnecting the NVRAM backup battery\&.
+Use this command with caution\&. On USB and Bluetooth GPSs it is also possible for serial mode setting to fail either because the serial adaptor chip does not support non\-8N1 modes or because the device firmware does not properly synchronize the serial adaptor chip with the UART on the GPS chipset when the speed changes\&. These failures can hang your device, possibly requiring a GPS power cycle or (in extreme cases) physically disconnecting the NVRAM backup battery\&.
 .RE
 .PP
 t
